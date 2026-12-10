@@ -217,8 +217,8 @@ function proxima(){prancheta();if(S.passo>=ETAPAS.length){fim();return}FAZ[S.pas
 
 // espera o aluno sair da página e voltar
 let aoVoltar=null,saiu=false;
-addEventListener('blur',()=>saiu=true);addEventListener('focus',()=>{if(saiu){saiu=false;S.trocas=(S.trocas||0)+1;salva();aoVoltar&&aoVoltar()}});
-document.addEventListener('visibilitychange',()=>{if(document.hidden){saiu=true;S&&(S.sumiu=true)}else if(saiu){saiu=false;S.trocas=(S.trocas||0)+1;salva();aoVoltar&&aoVoltar()}});
+addEventListener('blur',()=>saiu=true);addEventListener('focus',()=>{if(saiu&&S){saiu=false;S.trocas=(S.trocas||0)+1;salva();aoVoltar&&aoVoltar()}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){saiu=true;S&&(S.sumiu=true)}else if(saiu&&S){saiu=false;S.trocas=(S.trocas||0)+1;salva();aoVoltar&&aoVoltar()}});
 
 // ================= OS 01: janelas (aula 6) =================
 const FAZ=[];
